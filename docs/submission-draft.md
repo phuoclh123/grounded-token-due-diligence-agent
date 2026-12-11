@@ -37,9 +37,14 @@ no wallet signing, the agent never touches funds; the human keeps the final call
 now with verified numbers instead of vibes.
 
 - Repo (public): https://github.com/phuoclh123/grounded-token-due-diligence-agent
+- Live demo page: https://phuoclh123.github.io/grounded-token-due-diligence-agent/
+- New since first submission (11 Dec): Analyst megafilter scan (--scan) for fresh
+  Solana pool discovery, compare mode for 2-4 tokens, Jupiter $100 pre-trade quote
+  in every memo (impact/deviation warnings, quote only), churn warnings
+  (volume/FDV vs thin liquidity), and the live demo page above.
 - Demo video (≤3 min, 2:32): https://x.com/phuoclh133/status/2131237326630379559
 - Run it: `cp .env.example .env` (add a CoinGecko key; `COINGECKO_PLAN=analyst` for
-  Analyst endpoints), then `python3 src/agent.py <mint-or-ticker>`. Python 3.10+,
+  Analyst endpoints), then `python3 src/agent.py <mint-or-ticker>` (also `--scan`, `--compare A B C`, `--watch`). Python 3.10+,
   standard library only. Without a key it still runs and reports key-gated data
   honestly under "Data gaps".
 - How CoinGecko API is used: onchain token + pools endpoints drive price, reserve

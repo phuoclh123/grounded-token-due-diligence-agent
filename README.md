@@ -30,7 +30,12 @@ python3 src/agent.py JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN
 python3 src/agent.py solana          # or search by name/ticker (mint verified)
 python3 src/agent.py <mint> -o memo.md
 python3 src/agent.py solana --watch 12 --interval 300   # monitoring mode
+python3 src/agent.py --scan                              # megafilter scan (Analyst)
+python3 src/agent.py --compare <mintA> <mintB> <mintC>   # side-by-side compare
 ```
+
+**Live demo page:** https://phuoclh123.github.io/grounded-token-due-diligence-agent/
+— verdicts, megafilter scan and compare table from real agent runs, no install needed.
 
 Python 3.10+, standard library only — nothing to install. Without an API key
 the agent still runs: CoinGecko market data and Solana RPC checks work, and
@@ -61,6 +66,28 @@ from independent signals, and admit what you could not check.
   mint/freeze authority, largest accounts) before it drives the score.
 - **Lean by design.** Python 3.10+ standard library only — nothing to
   install, no framework, no database. Clone, add a key, run in two minutes.
+
+## Discovery, compare, and pre-trade check
+
+- **Megafilter scan** (`--scan`, Analyst): the exclusive
+  `GET /onchain/pools/megafilter` endpoint screens fresh Solana pools by
+  reserve, 24h volume, pool age and `good_gt_score` check, then points at the
+  full memo command for each candidate. Candidates are not endorsements —
+  see `examples/megafilter-scan.md` and the CAUTION memo it led to
+  (`examples/memo-risky-scan-candidate.md`: volume 21.9x liquidity, FDV 235x
+  liquidity, score capped down to 60).
+- **Compare mode** (`--compare A B C`, 2-4 tokens): one side-by-side table —
+  verdict, score, coverage, price, liquidity, GT Score, holders, top-10
+  concentration, authorities, Jupiter quote — with per-token data gaps.
+  See `examples/compare-jup-bonk.md`.
+- **Jupiter pre-trade quote** (every memo): a public $100 USDC quote from
+  Jupiter's lite API — tokens received, implied price, price impact, route,
+  deviation vs the CoinGecko price, with explicit warnings when impact >1%
+  or deviation >5%. Quote only: no swap, no wallet, no signing. This is the
+  research-to-safer-trading bridge: check the exit before you enter.
+- **Churn warnings in scoring:** when liquidity is thin (<$500k) and 24h
+  volume exceeds 10x liquidity, or FDV exceeds 100x liquidity, the score is
+  deducted with the reason printed — paper value is not exit liquidity.
 
 ## Monitoring mode: the agent keeps watch on its own
 
@@ -111,6 +138,7 @@ CoinGecko is the data core of the agent:
 | Market context | `GET /coins/{id}` | price, market cap, volume, categories, Solana mint |
 | Token info / security (Analyst) | `GET /onchain/networks/solana/tokens/{address}/info` | GT Score, holder count/distribution, mint/freeze authority, honeypot flag, developer holding |
 | Top holders (Analyst) | `GET /onchain/networks/solana/tokens/{address}/top_holders?holders=10` | top-10 holder concentration |
+| Megafilter scan (Analyst) | `GET /onchain/pools/megafilter?networks=solana&...` | fresh-pool discovery with reserve/volume/age/GT-Score floors |
 
 The liquidity figure from CoinGecko's onchain endpoints directly drives the
 risk score (below $50k reserve = hard deduction). With an Analyst-plan key
@@ -152,11 +180,11 @@ risk thresholds (liquidity floor, authority checks) but no prior code is reused.
 
 ## Attribution
 
-Data provided by [CoinGecko](https://www.coingecko.com/en/api) and Solana
-public RPC. CoinGecko attribution per their API guidelines.
+Data provided by [CoinGecko](https://www.coingecko.com/en/api), Solana
+public RPC and Jupiter public quote API. CoinGecko attribution per their API guidelines.
 
 ## Examples
 
 See `examples/` for real memos generated against live data
-(wSOL, JUP, BONK) — generated live with an Analyst key (11 Dec 2026), including honest
+(wSOL, JUP, BONK, megafilter scan, compare table, risky scan candidate) — generated live with an Analyst key (11 Dec 2026), including honest
 "Data gaps" where upstream data was unavailable or implausible.

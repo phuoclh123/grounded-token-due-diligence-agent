@@ -17,6 +17,8 @@ DEFAULT_RPC = "https://api.mainnet-beta.solana.com"
 # reported in Data gaps with the reason, never printed as fact.
 MAX_PLAUSIBLE_USD = 5e12          # larger than any single token reserve/FDV
 MAX_PLAUSIBLE_PRICE = 1e9
+USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+JUPITER_QUOTE = "https://lite-api.jup.ag/swap/v1/quote"
 
 def now():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -272,10 +274,12 @@ def collect(query):
             gaps.append(f"Analyst top holders failed: {type(e).__name__}: {e}")
     # 4) Solana onchain truth — always runs when a mint is known, both flows.
     supply = None
+    decimals = None
     if mint:
         try:
             v = solana_rpc("getTokenSupply", [mint])["result"]["value"]
             supply = float(v["uiAmountString"])
+            decimals = int(v["decimals"])
             if supply <= 0:
                 gaps.append("Onchain supply returned 0 — implausible for a live "
                             "token, treated as unverified")
@@ -307,6 +311,38 @@ def collect(query):
                     raw=pct))
             except Exception as e:
                 gaps.append(f"Solana holder concentration failed: {type(e).__name__}: {e}")
+
+    # 5) Jupiter pre-trade price check: public quote only, never a swap.
+    if mint and decimals is not None and mint != USDC_MINT:
+        try:
+            qs = urllib.parse.urlencode({"inputMint": USDC_MINT, "outputMint": mint,
+                                         "amount": 100_000_000, "slippageBps": 100})
+            q = http_json(f"{JUPITER_QUOTE}?{qs}")
+            out_ui = float(q["outAmount"]) / (10 ** decimals)
+            implied = 100.0 / out_ui if out_ui > 0 else None
+            impact = q.get("priceImpactPct")
+            route = " -> ".join(
+                (r.get("swapInfo") or {}).get("label", "?")
+                for r in q.get("routePlan", [])) or "n/a"
+            cg_price = next((f.raw for f in facts if f.label == "Price (USD)"), None)
+            dev = (f", deviation vs CoinGecko price "
+                   f"{(implied / cg_price - 1) * 100:+.2f}%"
+                   if implied and cg_price else "")
+            warn = ""
+            if impact is not None and float(impact) > 1:
+                warn += " WARNING: price impact >1% on a $100 quote — thin liquidity."
+            if implied and cg_price and abs(implied / cg_price - 1) > 0.05:
+                warn += " WARNING: Jupiter implied price deviates >5% from CoinGecko."
+            impact_s = f"{float(impact):.4f}%" if impact is not None else "n/a"
+            facts.append(Source("Jupiter pre-trade quote ($100 USDC in)",
+                f"receives {fmt_num(out_ui)} tokens, implied price "
+                f"{fmt_usd(implied) if implied else 'n/a'}, price impact {impact_s}"
+                f"{dev}, route: {route}.{warn} Quote only — no swap executed.",
+                f"Jupiter GET {JUPITER_QUOTE}?inputMint=USDC&outputMint={mint}"
+                "&amount=100000000&slippageBps=100", raw=implied))
+        except Exception as e:
+            gaps.append(f"Jupiter quote unavailable (no routable path or API error): "
+                        f"{type(e).__name__}: {e}")
     return mint, facts, gaps
 
 CORE_CHECKS = ["liquidity", "mint authority", "freeze authority", "holder concentration"]
@@ -342,6 +378,16 @@ def score(facts, gaps):
         pts -= 40; reasons.append(f"-40 liquidity {fmt_usd(liq)} below $50k floor")
     elif liq < 500_000:
         pts -= 15; reasons.append(f"-15 liquidity {fmt_usd(liq)} below $500k comfort level")
+    vol_f = by_label.get("24h volume (USD)")
+    if liq and liq < 500_000 and vol_f and vol_f.raw and vol_f.raw / liq > 10:
+        pts -= 15
+        reasons.append(f"-15 24h volume is {vol_f.raw / liq:.1f}x total liquidity "
+                       "(wash-trading / churn warning sign)")
+    fdv_f = by_label.get("FDV (USD)")
+    if liq and liq < 500_000 and fdv_f and fdv_f.raw and fdv_f.raw / liq > 100:
+        pts -= 10
+        reasons.append(f"-10 FDV is {fdv_f.raw / liq:.0f}x total liquidity "
+                       "(exit liquidity is a tiny fraction of paper value)")
     for label, what in [("Mint authority", "supply can inflate"),
                         ("Freeze authority", "wallets can be frozen")]:
         f = by_label.get(label)
@@ -430,10 +476,113 @@ def watch(query, rounds, interval, state_path):
         if i + 1 < rounds:
             time.sleep(interval)
 
+
+def megafilter_scan(min_reserve=50_000, min_volume=10_000, max_age_hours=168, limit=10):
+    """Analyst megafilter scan: Solana long-tail pools passing quality floors."""
+    load_env()
+    cg, gaps = CoinGecko(), []
+    params = {"networks": "solana", "page": 1, "include": "base_token,dex",
+              "reserve_in_usd_min": min_reserve, "h24_volume_usd_min": min_volume,
+              "pool_created_hour_max": max_age_hours,
+              "sort": "h24_volume_usd_desc", "checks": "good_gt_score"}
+    path = "/onchain/pools/megafilter?" + urllib.parse.urlencode(params)
+    rows = []
+    try:
+        d = cg.get(path)
+        included = {(i.get("type"), i.get("id")): i.get("attributes", {})
+                    for i in d.get("included", [])}
+        for pool in d.get("data", [])[:limit]:
+            a = pool.get("attributes", {})
+            rel = pool.get("relationships", {})
+            bt_id = ((rel.get("base_token") or {}).get("data") or {}).get("id")
+            bt = included.get(("token", bt_id), {})
+            rows.append({
+                "pool": a.get("name"), "address": a.get("address"),
+                "base_token": bt.get("name") or bt.get("symbol"),
+                "base_mint": (bt_id or "").split("_", 1)[-1] if bt_id else None,
+                "reserve_usd": a.get("reserve_in_usd"),
+                "volume_h24_usd": (a.get("volume_usd") or {}).get("h24"),
+                "fdv_usd": a.get("fdv_usd"),
+                "created_at": a.get("pool_created_at")})
+    except Exception as e:
+        gaps.append(f"Megafilter scan failed (Analyst plan required): "
+                    f"{type(e).__name__}: {e}")
+    out = ["# Megafilter Scan — Solana long-tail candidates", "",
+           f"Generated {now()} · floors: reserve >= {fmt_usd(min_reserve)}, "
+           f"24h volume >= {fmt_usd(min_volume)}, pool age <= {max_age_hours}h, "
+           "check=good_gt_score (GT Score >= 75)", "",
+           f"_source: CoinGecko GET {path} (Analyst megafilter) · fetched {now()}_", ""]
+    if rows:
+        out += ["| Pool | Base token | Reserve | 24h volume | FDV | Created |",
+                "|---|---|---:|---:|---:|---|"]
+        for r in rows:
+            out.append(f"| {r['pool']} | {r['base_token'] or 'n/a'} "
+                       f"(`{(r['base_mint'] or '')[:6]}…`) | "
+                       f"{fmt_usd(r['reserve_usd']) if r['reserve_usd'] else 'n/a'} | "
+                       f"{fmt_usd(r['volume_h24_usd']) if r['volume_h24_usd'] else 'n/a'} | "
+                       f"{fmt_usd(r['fdv_usd']) if r['fdv_usd'] else 'n/a'} | "
+                       f"{r['created_at'] or 'n/a'} |")
+        out += ["", "Next step: run a full memo on a candidate mint, e.g. "
+                f"`python3 src/agent.py {rows[0]['base_mint'] or '<mint>'}`"]
+    else:
+        out.append("No pools returned for these floors.")
+    out += ["", "## Data gaps", ""] + [f"- {g}" for g in gaps] if gaps else ["", "## Data gaps", "", "- None"]
+    out += ["", "---", "Data: CoinGecko API megafilter (Analyst). Research tooling, "
+            "not financial advice. No trades are executed."]
+    return "\n".join(out)
+
+def compare(queries):
+    """Side-by-side comparison memo for 2-4 tokens."""
+    if not 2 <= len(queries) <= 4:
+        raise SystemExit("compare mode needs 2-4 tokens")
+    cols = []
+    for q in queries:
+        mint, facts, gaps = collect(q)
+        pts, verdict, reasons, cov = score(facts, gaps)
+        by = {f.label: f for f in facts}
+        def val(label):
+            f = by.get(label)
+            return f.value if f else "n/a (data gap)"
+        liq = by.get("Total reserve / liquidity (USD)")
+        conc = by.get("Analyst top-10 holders share") or by.get("Top-10 token accounts share")
+        cols.append({"query": q, "mint": mint, "pts": pts, "verdict": verdict,
+                     "coverage": f"{sum(cov.values())}/{len(cov)}",
+                     "price": val("Price (USD)"),
+                     "liquidity": liq.value if liq else "n/a (data gap)",
+                     "volume": val("24h volume (USD)"),
+                     "gt": val("CoinGecko GT Score / security"),
+                     "holders": val("Holder count / distribution"),
+                     "top10": conc.value if conc else "n/a (data gap)",
+                     "mint_auth": val("Mint authority"),
+                     "freeze_auth": val("Freeze authority"),
+                     "jupiter": val("Jupiter pre-trade quote ($100 USDC in)"),
+                     "gaps": gaps})
+    rows = [("Verdict", "verdict"), ("Score /100", "pts"), ("Data coverage", "coverage"),
+            ("Price", "price"), ("Liquidity (total reserve)", "liquidity"),
+            ("24h volume", "volume"), ("GT Score / security", "gt"),
+            ("Holders", "holders"), ("Top-10 concentration", "top10"),
+            ("Mint authority", "mint_auth"), ("Freeze authority", "freeze_auth"),
+            ("Jupiter $100 quote", "jupiter")]
+    out = ["# Token Comparison — " + " vs ".join(queries), "",
+           f"Generated {now()} · every figure sourced in the per-token memos "
+           "(CoinGecko endpoints + Solana RPC + Jupiter quote)", "",
+           "| Metric | " + " | ".join(c["query"][:18] for c in cols) + " |",
+           "|---|" + "---|" * len(cols)]
+    for label, key in rows:
+        out.append(f"| {label} | " + " | ".join(str(c[key]).replace("|", "/") for c in cols) + " |")
+    out += ["", "## Data gaps by token", ""]
+    for c in cols:
+        out.append(f"- **{c['query']}**: " + ("; ".join(c["gaps"]) if c["gaps"] else "none"))
+    out += ["", "---", "Data: CoinGecko API + Solana public RPC + Jupiter public quote. "
+            "Research tooling, not financial advice. No trades are executed."]
+    return "\n".join(out)
+
 if __name__ == "__main__":
     load_env()
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("query", help="Solana token ticker/name or mint address")
+    ap.add_argument("query", nargs="?", help="Solana token ticker/name or mint address")
+    ap.add_argument("--scan", action="store_true", help="Megafilter scan (Analyst): Solana long-tail candidates")
+    ap.add_argument("--compare", nargs="+", metavar="TOKEN", help="Compare 2-4 tokens side by side")
     ap.add_argument("-o", "--out", help="Write memo to file instead of stdout")
     ap.add_argument("--watch", type=int, metavar="ROUNDS",
                     help="Monitoring mode: run ROUNDS snapshots and diff them")
@@ -443,9 +592,23 @@ if __name__ == "__main__":
         os.path.dirname(os.path.abspath(__file__)), "..", ".agent-state.json"),
         help="Watch-mode state file (gitignored)")
     a = ap.parse_args()
-    if a.watch:
+    if a.scan:
+        m = megafilter_scan()
+        if a.out:
+            open(a.out, "w").write(m); print(f"Wrote {a.out}")
+        else:
+            print(m)
+    elif a.compare:
+        m = compare(a.compare)
+        if a.out:
+            open(a.out, "w").write(m); print(f"Wrote {a.out}")
+        else:
+            print(m)
+    elif a.watch:
         watch(a.query, a.watch, a.interval, a.state)
     else:
+        if not a.query:
+            ap.error("query required unless --scan/--compare")
         m, _ = memo(a.query)
         if a.out:
             open(a.out, "w").write(m); print(f"Wrote {a.out}")

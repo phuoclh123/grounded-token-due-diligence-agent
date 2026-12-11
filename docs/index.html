@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grounded Token Due-Diligence Agent — Live Demo</title>
+<style>
+:root{--bg:#0b1020;--card:#141b33;--line:#263157;--tx:#eef2ff;--mut:#9fb0d8;--go:#2ee6a8;--warn:#ffb454;--acc:#6ea8ff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#1d2c5f,var(--bg));color:var(--tx)}
+.wrap{max-width:1080px;margin:auto;padding:28px 18px 60px}
+.badge{display:inline-block;padding:5px 12px;border:1px solid var(--line);border-radius:99px;color:var(--mut);font-size:13px}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.08;margin:16px 0 10px}
+.sub{color:var(--mut);font-size:17px;max-width:760px;line-height:1.55}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.cta a{background:var(--acc);color:#06122e;font-weight:700;padding:11px 18px;border-radius:10px;text-decoration:none}
+.cta a.ghost{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 14px}
+.tabs button{background:var(--card);color:var(--tx);border:1px solid var(--line);padding:10px 16px;border-radius:10px;cursor:pointer;font-size:15px}
+.tabs button.on{border-color:var(--acc);background:#1b2750}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.verdict{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.score{font-size:52px;font-weight:800}.go{color:var(--go)}.warn{color:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:18px}
+.stat{background:#0f1730;border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:20px;margin-top:4px}.stat span{color:var(--mut);font-size:13px}
+.src{color:var(--mut);font-size:12.5px;margin-top:6px;word-break:break-all}
+h2{margin:38px 0 12px;font-size:24px}table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:14.5px}th{color:var(--mut)}
+.scroll{overflow-x:auto}.note{color:var(--mut);line-height:1.6}
+code{background:#0f1730;padding:2px 7px;border-radius:6px}
+footer{margin-top:44px;color:var(--mut);font-size:14px;line-height:1.7;border-top:1px solid var(--line);padding-top:18px}
+</style></head><body><div class="wrap">
+<span class="badge">Long Tail Hackathon · CoinGecko × Superteam · AI Agents</span>
+<h1>Is this Solana token safe to touch?<br>One memo. Every number sourced.</h1>
+<p class="sub">The agent cross-checks CoinGecko onchain + Analyst data against Solana RPC truth and a live Jupiter quote. Missing data is declared under <b>Data gaps</b> — never invented. The verdict is capped at CAUTION when core checks cannot be verified.</p>
+<div class="cta">
+<a href="https://github.com/phuoclh123/grounded-token-due-diligence-agent">GitHub repo</a>
+<a class="ghost" href="https://x.com/phuoclh133/status/2131237326630379559">▶ Demo video (2:32)</a>
+<a class="ghost" href="https://github.com/phuoclh123/grounded-token-due-diligence-agent/blob/main/examples/compare-jup-bonk.md">Compare memo</a>
+</div>
+
+<div class="tabs" id="tabs"></div>
+<div class="card" id="memo"></div>
+<p class="src">Snapshot generated 2026-12-11T04:13Z by the agent itself (Analyst key). Re-run live: <code>python3 src/agent.py &lt;mint&gt;</code> · <code>--scan</code> · <code>--compare A B C</code> · <code>--watch</code></p>
+
+<h2>Megafilter scan — fresh Solana pools passing quality floors</h2>
+<p class="note">Analyst-exclusive <code>GET /onchain/pools/megafilter</code>: reserve ≥ $50k, 24h volume ≥ $10k, age ≤ 7 days, GT Score ≥ 75. Candidates are <b>not endorsements</b> — the memo above shows why: one candidate's volume is 21.9× its liquidity.</p>
+<div class="scroll"><table><tr><th>Pool</th><th>Reserve</th><th>24h volume</th><th>FDV</th><th>Created</th></tr>
+<tr><td>AU79 / SOL</td><td>$486,844</td><td>$5,341,109</td><td>$57,243,415</td><td>2026-12-09</td></tr>
+<tr><td>TWO / SOL</td><td>$93,139</td><td>$3,241,862</td><td>$1,317,247</td><td>2026-12-09</td></tr>
+<tr><td>USOV / SOL</td><td>$105,571</td><td>$503,876</td><td>$2,735,433</td><td>2026-12-06</td></tr>
+<tr><td>UBF / SOL</td><td>$626,112</td><td>$413,629</td><td>$95,714,546</td><td>2026-12-10</td></tr>
+<tr><td>GOTF / SOL</td><td>$734,281</td><td>$167,273</td><td>$131,138,363</td><td>2026-12-07</td></tr></table></div>
+<p class="src">source: CoinGecko GET /onchain/pools/megafilter?networks=solana (Analyst) · fetched 2026-12-11T04:12:27Z</p>
+
+<h2>Compare mode — 3 tokens, one table</h2>
+<div class="scroll"><table><tr><th>Metric</th><th>JUP</th><th>BONK</th><th>AU79 (scan candidate)</th></tr>
+<tr><td>Verdict / score</td><td class="go"><b>GO · 100</b></td><td class="go"><b>GO · 100</b></td><td class="warn"><b>CAUTION · 60</b></td></tr>
+<tr><td>Liquidity</td><td>$3,145,195</td><td>$1,303,377</td><td>$243,756</td></tr>
+<tr><td>GT Score</td><td>89.6</td><td>58.9</td><td>83.4 (unverified)</td></tr>
+<tr><td>Holders</td><td>824,519</td><td>1,015,527</td><td>5,443</td></tr>
+<tr><td>Jupiter $100 quote impact</td><td>0.0028%</td><td>0.0028%</td><td>0.0085%</td></tr>
+<tr><td>Data coverage</td><td>6/6</td><td>6/6</td><td>6/6</td></tr></table></div>
+
+<footer>
+<b>Author:</b> Le Phuoc (Vietnam) · Superteam Earn @coffee-inappropriate-79 · X @phuoclh133 ·
+GitHub repo: github.com/phuoclh123/grounded-token-due-diligence-agent<br>
+Identity note: phuoclh123 and lehuuphuoc86 are two GitHub accounts of the same person, Le Phuoc.
+The CoinGecko Analyst-key registration listed lehuuphuoc86; this repo is hosted under phuoclh123.
+Registration, repository and Superteam submission are one and the same entrant.<br>
+Data: CoinGecko API + Solana public RPC + Jupiter public quote. Research tooling, not financial advice. No trades are executed.
+</footer></div>
+<script>
+const T={
+JUP:{name:"Jupiter (JUP)",verdict:"GO — further research",score:100,cls:"go",cov:"6/6 checks verified",
+ stats:[["Price","$0.1922","CoinGecko onchain price_usd"],["Liquidity","$3,145,195","CoinGecko total_reserve_in_usd"],
+ ["GT Score","89.6 / 100","CoinGecko Analyst /info"],["Holders","824,519","CoinGecko Analyst holders"],
+ ["Top-10 share","64.71%","CoinGecko Analyst top_holders"],["Mint / freeze authority","renounced / renounced","Solana RPC getAccountInfo"],
+ ["Jupiter $100 quote","518.03 JUP · impact 0.0028%","Jupiter lite-api quote, route Meteora DLMM"]],
+ gaps:"None. No deductions triggered by available grounded data."},
+BONK:{name:"Bonk (BONK)",verdict:"GO — further research",score:100,cls:"go",cov:"6/6 checks verified",
+ stats:[["Price","$0.0000018686","CoinGecko onchain price_usd"],["Liquidity","$1,303,377","CoinGecko total_reserve_in_usd"],
+ ["GT Score","58.9 / 100","CoinGecko Analyst /info"],["Holders","1,015,527","CoinGecko Analyst holders"],
+ ["Top-10 share","40.41%","CoinGecko Analyst top_holders"],["Mint / freeze authority","renounced / renounced","Solana RPC getAccountInfo"],
+ ["Jupiter $100 quote","53,361,100 BONK · impact 0.0028%","Jupiter lite-api quote, route Byreal → Scorch"]],
+ gaps:"None."},
+AU79:{name:"UNITED GOLD RESERVE (AU79) — megafilter candidate",verdict:"CAUTION",score:60,cls:"warn",cov:"6/6 checks verified",
+ stats:[["Price","$0.0571","CoinGecko onchain price_usd"],["Liquidity","$243,756","CoinGecko total_reserve_in_usd"],
+ ["24h volume","$5,346,860 = 21.9× liquidity","wash-trading / churn warning"],
+ ["FDV","$57.3M = 235× liquidity","exit liquidity is a tiny fraction of paper value"],
+ ["GT Score","83.4 / 100 (unverified)","CoinGecko Analyst /info"],["Holders","5,443","CoinGecko Analyst holders"],
+ ["Jupiter $100 quote","1,744.28 AU79 · impact 0.0085%","Jupiter lite-api quote, route BisonFi → Pump.fun Amm"]],
+ gaps:"None — the caution comes from the numbers themselves: thin exit liquidity under heavy churn."}};
+const tabs=document.getElementById('tabs'),memo=document.getElementById('memo');
+Object.keys(T).forEach((k,i)=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>show(k,b);tabs.appendChild(b);if(!i)show(k,b);});
+function show(k,btn){[...tabs.children].forEach(x=>x.classList.remove('on'));btn.classList.add('on');const t=T[k];
+memo.innerHTML=`<div class="verdict"><div class="score ${t.cls}">${t.score}<small style="font-size:20px;color:var(--mut)">/100</small></div>
+<div><div style="font-size:22px;font-weight:700">${t.name}</div>
+<div class="${t.cls}" style="font-weight:700">${t.verdict}</div><div class="src">Data coverage: ${t.cov}</div></div></div>
+<div class="grid">${t.stats.map(s=>`<div class="stat"><span>${s[0]}</span><b>${s[1]}</b><div class="src">${s[2]}</div></div>`).join('')}</div>
+<p class="note"><b>Data gaps:</b> ${t.gaps}</p>`;}
+</script></body></html>
