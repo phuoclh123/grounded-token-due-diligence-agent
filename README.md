@@ -38,6 +38,23 @@ key-gated endpoints appear honestly under "Data gaps". A free demo key is
 available at coingecko.com/en/api; hackathon participants use the Analyst
 key (`COINGECKO_PLAN=analyst`).
 
+## Screenshots
+
+Live memo with a CoinGecko Analyst key — JUP, verdict GO 100/100, data
+coverage 6/6, every number with its source endpoint and fetch timestamp:
+
+![Memo GO JUP](docs/screenshots/01-memo-go-jup.svg)
+
+Same agent without an API key — verdict capped at CAUTION 60/100, coverage
+3/6, and the missing data declared under "Data gaps" instead of invented:
+
+![Memo CAUTION data gaps](docs/screenshots/02-memo-caution-data-gaps.svg)
+
+Running the agent from the terminal (standard library only, nothing to
+install), including monitoring mode:
+
+![Terminal run](docs/screenshots/03-terminal-run.svg)
+
 ## How CoinGecko API is used
 
 CoinGecko is the data core of the agent:

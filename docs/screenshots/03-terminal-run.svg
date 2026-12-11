@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="798" viewBox="0 0 1600 798">
+<rect width="1600" height="798" fill="#0d1117"/><rect x="18" y="18" width="1564" height="762" rx="22" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+<rect x="18" y="18" width="1564" height="8" fill="#58a6ff"/>
+<circle cx="65" cy="61" r="9" fill="#f85149"/>
+<circle cx="101" cy="61" r="9" fill="#d29922"/>
+<circle cx="137" cy="61" r="9" fill="#3fb950"/>
+<text x="56" y="118" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="bold" fill="#f0f6fc">Terminal — running the agent</text>
+<text x="56" y="150" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#8b949e">Python 3.10+ standard library only · nothing to install</text>
+<text x="56" y="198" font-family="DejaVu Sans Mono, monospace" font-size="24" font-weight="bold" fill="#79c0ff" xml:space="preserve">$ cp .env.example .env        # paste your CoinGecko API key</text>
+<text x="56" y="232" font-family="DejaVu Sans Mono, monospace" font-size="24" font-weight="bold" fill="#79c0ff" xml:space="preserve">$ python3 src/agent.py JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN</text>
+<text x="56" y="282" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#e6edf3" xml:space="preserve"># Due-Diligence Memo — JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN</text>
+<text x="56" y="316" font-family="DejaVu Sans Mono, monospace" font-size="24" font-weight="bold" fill="#3fb950" xml:space="preserve">## Verdict: GO (further research) (score 100/100)</text>
+<text x="56" y="350" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#e6edf3" xml:space="preserve">Data coverage: 6/6 checks verified (100%)</text>
+<text x="56" y="384" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#e6edf3" xml:space="preserve">- Token: Jupiter (JUP) · Price $0.1922210822</text>
+<text x="56" y="418" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#e6edf3" xml:space="preserve">- Total reserve / liquidity: $3,145,376</text>
+<text x="56" y="452" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#e6edf3" xml:space="preserve">- GT Score 89.6/100 · 824,519 holders · top-10 64.71%</text>
+<text x="56" y="486" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#e6edf3" xml:space="preserve">- Mint/freeze authority: null (renounced, Solana RPC)</text>
+<text x="56" y="520" font-family="DejaVu Sans Mono, monospace" font-size="26" font-weight="bold" fill="#58a6ff" xml:space="preserve">## Data gaps: None</text>
+<text x="56" y="570" font-family="DejaVu Sans Mono, monospace" font-size="24" font-weight="bold" fill="#79c0ff" xml:space="preserve">$ python3 src/agent.py solana --watch 12 --interval 300</text>
+<text x="56" y="604" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#8b949e" xml:space="preserve"># monitoring mode: repeated snapshots, alerts on material change</text>
+<text x="56" y="654" font-family="DejaVu Sans Mono, monospace" font-size="24" font-weight="bold" fill="#79c0ff" xml:space="preserve">$ python3 src/agent.py &lt;mint&gt; -o memo.md</text>
+<text x="56" y="688" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#e6edf3" xml:space="preserve">Wrote memo.md</text>
+</svg>

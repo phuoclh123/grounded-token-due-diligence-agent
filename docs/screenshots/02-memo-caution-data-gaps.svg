@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="866" viewBox="0 0 1600 866">
+<rect width="1600" height="866" fill="#0d1117"/><rect x="18" y="18" width="1564" height="830" rx="22" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+<rect x="18" y="18" width="1564" height="8" fill="#d29922"/>
+<circle cx="65" cy="61" r="9" fill="#f85149"/>
+<circle cx="101" cy="61" r="9" fill="#d29922"/>
+<circle cx="137" cy="61" r="9" fill="#3fb950"/>
+<text x="56" y="118" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="bold" fill="#f0f6fc">Due-Diligence Memo — JUP without API key</text>
+<text x="56" y="150" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#8b949e">Same agent, no key: verdict capped at CAUTION, gaps declared — never invented</text>
+<text x="56" y="198" font-family="DejaVu Sans Mono, monospace" font-size="24" font-weight="bold" fill="#d29922" xml:space="preserve">Verdict: CAUTION  ·  score 60/100</text>
+<text x="56" y="232" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#e6edf3" xml:space="preserve">Data coverage: 3/6 checks verified (50%)</text>
+<text x="56" y="266" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#e6edf3" xml:space="preserve">  liquidity ✗  mint authority ✓  freeze authority ✓</text>
+<text x="56" y="300" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#e6edf3" xml:space="preserve">  holder concentration ✗  price/market ✗  supply ✓</text>
+<text x="56" y="334" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#e6edf3" xml:space="preserve">  -25 liquidity unknown (no grounded value)</text>
+<text x="56" y="368" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#e6edf3" xml:space="preserve">  -15 for 3 data gap(s)</text>
+<text x="56" y="418" font-family="DejaVu Sans Mono, monospace" font-size="26" font-weight="bold" fill="#d29922" xml:space="preserve">Grounded facts (every number sourced)</text>
+<text x="56" y="452" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#e6edf3" xml:space="preserve">Onchain supply: 6,861,485,326.98 (decimals 6)</text>
+<text x="56" y="486" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#8b949e" xml:space="preserve">  source: Solana RPC getTokenSupply · fetched 2026-12-11T03:45:54Z</text>
+<text x="56" y="520" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#e6edf3" xml:space="preserve">Mint authority: null (renounced) · Freeze authority: null</text>
+<text x="56" y="554" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#8b949e" xml:space="preserve">  source: Solana RPC getAccountInfo parsed mint info</text>
+<text x="56" y="604" font-family="DejaVu Sans Mono, monospace" font-size="26" font-weight="bold" fill="#d29922" xml:space="preserve">Data gaps (explicit, never filled with invented numbers)</text>
+<text x="56" y="638" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#e6edf3" xml:space="preserve">- CoinGecko resolve failed: HTTP 401 Unauthorized</text>
+<text x="56" y="672" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#e6edf3" xml:space="preserve">- CoinGecko pools failed (may need Analyst key): HTTP 401</text>
+<text x="56" y="706" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#e6edf3" xml:space="preserve">- Solana holder concentration failed: HTTP 429</text>
+<text x="56" y="756" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#8b949e" xml:space="preserve">Generated 2026-12-11T03:46:15Z · Data: CoinGecko API + Solana RPC</text>
+</svg>
