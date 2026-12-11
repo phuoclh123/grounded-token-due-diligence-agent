@@ -38,6 +38,50 @@ key-gated endpoints appear honestly under "Data gaps". A free demo key is
 available at coingecko.com/en/api; hackathon participants use the Analyst
 key (`COINGECKO_PLAN=analyst`).
 
+## Why this is different
+
+Most token-checking tools either trust a single source or let an LLM narrate
+numbers it cannot verify. This agent does neither — the same discipline
+CoinGecko built Trust Score on: don't trust one source, score transparently
+from independent signals, and admit what you could not check.
+
+- **No LLM inventing numbers.** The pipeline is deterministic, rule-based
+  Python. Every figure in the memo comes from a live API/RPC response and is
+  printed with its source endpoint and fetch timestamp, so any reader can
+  re-check it.
+- **Missing data is declared, not filled.** Anything unavailable or
+  implausible is listed under "Data gaps" with the reason — the equivalent of
+  CoinGecko showing a dash instead of a supply figure it could not verify.
+- **The verdict is capped by coverage.** If liquidity, mint/freeze authority
+  or holder concentration could not be verified, the verdict cannot rise
+  above CAUTION, no matter the score. The agent never says GO on data it
+  could not check.
+- **Cross-checked, not single-sourced.** CoinGecko onchain data (pools,
+  holders, security) is verified against Solana mainnet RPC truth (supply,
+  mint/freeze authority, largest accounts) before it drives the score.
+- **Lean by design.** Python 3.10+ standard library only — nothing to
+  install, no framework, no database. Clone, add a key, run in two minutes.
+
+## Monitoring mode: the agent keeps watch on its own
+
+A one-shot memo goes stale; liquidity can be pulled and authorities can
+change after you read it. `--watch` turns the agent into a monitor: it
+re-snapshots the token on an interval, diffs liquidity, mint/freeze
+authority, holder concentration and verdict against the previous snapshot,
+and prints an alert when a core field changes, liquidity moves ≥20%, or
+top-10 concentration moves ≥5% relative to the previous snapshot.
+
+```bash
+# 12 snapshots, one every 5 minutes — leave it running while you decide
+python3 src/agent.py JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN --watch 12 --interval 300
+```
+
+Each round prints timestamp, verdict, score, liquidity and top-10 share, plus
+`ALERT` lines on material change (or "no material change"). State is kept in
+`.agent-state.json` (gitignored), so a later run diffs against the last
+snapshot instead of starting blind. Monitoring is read-only: no trades, no
+wallet signing, no keys beyond the CoinGecko API key.
+
 ## Screenshots
 
 Live memo with a CoinGecko Analyst key — JUP, verdict GO 100/100, data
@@ -96,10 +140,8 @@ agent never says GO on data it could not check. Implausible upstream values
 with the reason instead of being printed as fact. Ticker search verifies the
 Solana mint of every exact match and lists duplicates instead of guessing.
 
-**Monitoring mode** (`--watch ROUNDS --interval SECONDS`) re-snapshots the
-token, diffs liquidity / authority / holder concentration / verdict against
-the previous snapshot (state in `.agent-state.json`, gitignored) and prints
-an alert when a core field changes or liquidity moves ≥20%.
+**Monitoring mode** (`--watch ROUNDS --interval SECONDS`) is described above
+under "Monitoring mode: the agent keeps watch on its own".
 
 ## What was built during the hackathon (from 1 Dec 2026)
 

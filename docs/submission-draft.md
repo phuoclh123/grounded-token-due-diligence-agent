@@ -12,11 +12,29 @@ Superteam submission are one and the same entrant.
 
 ## Superteam submission description (paste-ready)
 
-**Grounded Token Due-Diligence Agent (Solana)** — an AI research agent that writes a
-due-diligence memo for any Solana token where every number is traceable to its source
-endpoint and fetch timestamp. If a data source is unavailable, the memo lists it under
-"Data gaps" instead of inventing values, and the verdict is capped at CAUTION whenever
-liquidity, mint/freeze authority or holder concentration could not be verified.
+A new long-tail token appears on Solana, the chart looks alive, and the one question
+that matters — is the liquidity real, who holds the supply, can the team still mint
+or freeze wallets? — takes an hour of manual checking across explorers, or gets
+skipped. LLM chatbots make it worse: asked about a token they cannot see, they
+invent numbers with confidence.
+
+**Grounded Token Due-Diligence Agent (Solana)** answers that question in one command.
+It writes a due-diligence memo for any Solana token where every number is traceable
+to its CoinGecko endpoint and fetch timestamp, cross-checked against Solana mainnet
+RPC. If a data source is unavailable, the memo lists it under "Data gaps" instead of
+inventing values, and the verdict is capped at CAUTION whenever liquidity, mint/freeze
+authority or holder concentration could not be verified — the same discipline
+CoinGecko built Trust Score on: don't trust one source, score transparently, admit
+what you could not check. There is no LLM in the pipeline to hallucinate figures;
+it is deterministic, rule-based Python (standard library only, nothing to install),
+and a `--watch` monitoring mode re-snapshots the token and alerts when liquidity,
+authority or holder concentration changes.
+
+This connects research to safer trading decisions on Solana: the memo is the
+pre-trade check a trader or another agent runs before any swap is even considered,
+grounded in CoinGecko onchain data. It deliberately stops there — no auto-trading,
+no wallet signing, the agent never touches funds; the human keeps the final call,
+now with verified numbers instead of vibes.
 
 - Repo (public): https://github.com/phuoclh123/grounded-token-due-diligence-agent
 - Demo video (≤3 min): <paste video link>
