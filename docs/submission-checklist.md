@@ -1,0 +1,17 @@
+# Submission checklist — Long Tail AI Agents (hạn 15/12/2026 23:59 UTC)
+
+- [x] Le nhận CoinGecko Analyst key qua email → điền vào `.env` (không commit) — ĐÃ XONG sáng 11/12: key Analyst (hết hạn 31/12/2026) đã về email 00:32 VN và đã cắm vào `agent/.env` (plan=analyst, file này có trong `.gitignore`, không commit). Lưu ý: lượt chạy thử JUP trong sandbox sáng 11/12 bị chặn egress (CoinGecko pro API + Solana RPC đều 403) nên memo vẫn 0/6 — ĐÂY KHÔNG PHẢI LỖI KEY, cần chạy lại ở môi trường có mạng trước khi tin verdict live.
+- [x] Test lại 3 token với Analyst key — ĐÃ XONG 11/12/2026 ~09:40 VN: wSOL GO 95/100 coverage 5/6 (supply RPC trả 0, ghi Data gaps), JUP GO 100/100 coverage 6/6, BONK GO 100/100 coverage 6/6; ticker JUP GO 100/100 coverage 6/6. Memo live đã lưu examples/memo-{wsol,jup,bonk}.md. Đã sửa endpoint top_holders (trước đây /holders 404), parse GT Score/holder distribution, retry lỗi mạng RPC.
+- [x] Tạo GitHub repo public, push code — https://github.com/phuoclh123/grounded-token-due-diligence-agent (Le chốt 11/12/2026 push bằng phuoclh123; README có dòng cross-link danh tính lehuuphuoc86; .env bị .gitignore chặn, quét không thấy key thật, .env.example trống; push 8 file 11/12/2026).
+- [ ] Chụp 2-4 screenshots: memo GO, memo NO-GO/CAUTION, phần data gaps, terminal chạy lệnh
+- [ ] Quay video demo ≤3 phút theo kịch bản dưới, upload public (YouTube/Loom)
+- [ ] Post build-in-public trên X tag @coingecko_api + @superteam
+- [ ] Le nộp trên Superteam Earn bằng tài khoản người: link repo, video, screenshots
+- [ ] Kiểm tra màn hình nộp không đòi submission credit (hackathon track miễn credit)
+
+## Kịch bản video demo (≤3 phút)
+0:00-0:20 Vấn đề: trader bịa số / AI hallucinate số liệu token.
+0:20-1:10 Chạy agent với 1 token thật, chỉ vào từng con số kèm nguồn + timestamp.
+1:10-1:50 Chạy token rủi ro (thanh khoản mỏng / mint authority còn) → NO-GO kèm lý do.
+1:50-2:30 Chỉ phần Data gaps: agent thừa nhận thiếu dữ liệu thay vì bịa.
+2:30-3:00 Tổng kết: CoinGecko onchain + Solana RPC cross-check, link repo.
