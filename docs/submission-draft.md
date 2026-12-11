@@ -1,0 +1,59 @@
+# Long Tail submission pack — identity sync (11 Dec 2026)
+
+## Identity block (use verbatim everywhere)
+
+Author: Le Phuoc (Vietnam) · Superteam Earn @coffee-inappropriate-79 · X @phuoclh133 ·
+GitHub repo: https://github.com/phuoclh123/grounded-token-due-diligence-agent
+Note: phuoclh123 and lehuuphuoc86 are two GitHub accounts of the same person, Le Phuoc.
+The CoinGecko hackathon Analyst-key registration listed GitHub lehuuphuoc86
+(email lehuuphuoc86@gmail.com, X @phuoclh133, Superteam @coffee-inappropriate-79);
+this submission repository is hosted under phuoclh123. Registration, repository and
+Superteam submission are one and the same entrant.
+
+## Superteam submission description (paste-ready)
+
+**Grounded Token Due-Diligence Agent (Solana)** — an AI research agent that writes a
+due-diligence memo for any Solana token where every number is traceable to its source
+endpoint and fetch timestamp. If a data source is unavailable, the memo lists it under
+"Data gaps" instead of inventing values, and the verdict is capped at CAUTION whenever
+liquidity, mint/freeze authority or holder concentration could not be verified.
+
+- Repo (public): https://github.com/phuoclh123/grounded-token-due-diligence-agent
+- Demo video (≤3 min): <paste video link>
+- Run it: `cp .env.example .env` (add a CoinGecko key; `COINGECKO_PLAN=analyst` for
+  Analyst endpoints), then `python3 src/agent.py <mint-or-ticker>`. Python 3.10+,
+  standard library only. Without a key it still runs and reports key-gated data
+  honestly under "Data gaps".
+- How CoinGecko API is used: onchain token + pools endpoints drive price, reserve
+  (liquidity) and 24h volume; Analyst `info` endpoint drives GT Score, holder
+  count/distribution, mint/freeze authority and honeypot flag; Analyst `top_holders`
+  drives top-10 concentration; search + coins endpoints resolve name/ticker to a
+  verified Solana mint. Liquidity directly drives the risk score.
+- How Solana is used: mainnet JSON-RPC cross-checks — `getTokenSupply`,
+  `getAccountInfo` (mint/freeze authority), `getTokenLargestAccounts`.
+- Built during the hackathon from 1 Dec 2026; no prior code reused (only risk
+  thresholds informed by the author's earlier private research notes).
+- Data: CoinGecko API (attributed in README and memos) + Solana public RPC.
+
+Author: Le Phuoc (Vietnam) · Superteam Earn @coffee-inappropriate-79 · X @phuoclh133 ·
+GitHub repo: https://github.com/phuoclh123/grounded-token-due-diligence-agent
+Note: phuoclh123 and lehuuphuoc86 are two GitHub accounts of the same person, Le Phuoc.
+The CoinGecko hackathon Analyst-key registration listed GitHub lehuuphuoc86
+(email lehuuphuoc86@gmail.com, X @phuoclh133, Superteam @coffee-inappropriate-79);
+this submission repository is hosted under phuoclh123. Registration, repository and
+Superteam submission are one and the same entrant.
+
+## X build-in-public post (draft, Le approves before posting)
+
+Building for the Long Tail Hackathon (@coingecko_api × @superteam): a Solana token
+due-diligence agent where every number in the memo links back to its CoinGecko
+endpoint + timestamp — and missing data is reported as "Data gaps", never invented.
+
+Repo: https://github.com/phuoclh123/grounded-token-due-diligence-agent
+— Le Phuoc (@phuoclh133, Superteam @coffee-inappropriate-79)
+
+## Demo video opening line (first 10 seconds, on screen + voice)
+
+"Hi, I'm Le Phuoc — Superteam @coffee-inappropriate-79, X @phuoclh133. This is my
+Long Tail Hackathon entry: a grounded Solana token due-diligence agent built on
+CoinGecko data. Repo: github.com/phuoclh123/grounded-token-due-diligence-agent."

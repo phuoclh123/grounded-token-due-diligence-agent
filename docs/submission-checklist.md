@@ -9,7 +9,14 @@
 - [ ] Le nộp trên Superteam Earn bằng tài khoản người: link repo, video, screenshots
 - [ ] Kiểm tra màn hình nộp không đòi submission credit (hackathon track miễn credit)
 
+## Đồng bộ danh tính (11/12/2026)
+- [x] Identity block duy nhất ở README mục "Author / submission identity" + docs/submission-draft.md: Le Phuoc; Superteam @coffee-inappropriate-79; X @phuoclh133; repo phuoclh123/grounded-token-due-diligence-agent; ghi rõ phuoclh123 + lehuuphuoc86 cùng một người, form CoinGecko khai lehuuphuoc86, repo host phuoclh123.
+- [x] Mô tả bài nộp Superteam soạn sẵn dán ngay (docs/submission-draft.md), kèm identity block.
+- [ ] Post X dùng bản thảo trong submission-draft.md (Le duyệt trước khi đăng).
+- [ ] Video mở đầu nêu tên + Superteam username theo câu mẫu trong submission-draft.md.
+
 ## Kịch bản video demo (≤3 phút)
+0:00-0:10 Giới thiệu: "Hi, I'm Le Phuoc — Superteam @coffee-inappropriate-79, X @phuoclh133…" + link repo trên màn hình.
 0:00-0:20 Vấn đề: trader bịa số / AI hallucinate số liệu token.
 0:20-1:10 Chạy agent với 1 token thật, chỉ vào từng con số kèm nguồn + timestamp.
 1:10-1:50 Chạy token rủi ro (thanh khoản mỏng / mint authority còn) → NO-GO kèm lý do.

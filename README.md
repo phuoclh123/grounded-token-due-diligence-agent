@@ -8,7 +8,19 @@ AI Agents track.
 
 > Research tooling only. No trades are executed, no wallet signing, not financial advice.
 
-Built by Le Phuoc — also @lehuuphuoc86 on Threads/Instagram; CoinGecko hackathon registration under GitHub lehuuphuoc86.
+## Author / submission identity
+
+- **Author:** Le Phuoc (Vietnam)
+- **Superteam Earn:** [@coffee-inappropriate-79](https://superteam.fun/earn/t/coffee-inappropriate-79/) — the account submitting this entry
+- **X:** [@phuoclh133](https://x.com/phuoclh133)
+- **GitHub (this repo):** [phuoclh123/grounded-token-due-diligence-agent](https://github.com/phuoclh123/grounded-token-due-diligence-agent)
+- **Identity note:** `phuoclh123` and [`lehuuphuoc86`](https://github.com/lehuuphuoc86)
+  are two GitHub accounts belonging to the same person, Le Phuoc. The CoinGecko
+  hackathon Analyst-key registration form listed GitHub `lehuuphuoc86`
+  (email lehuuphuoc86@gmail.com, X @phuoclh133, Superteam @coffee-inappropriate-79);
+  this submission repository is hosted under `phuoclh123`. Both accounts are the
+  author's own — the registration, this repo and the Superteam submission are
+  one and the same entrant.
 
 ## Quick start (2 minutes)
 
