@@ -37,7 +37,7 @@ no wallet signing, the agent never touches funds; the human keeps the final call
 now with verified numbers instead of vibes.
 
 - Repo (public): https://github.com/phuoclh123/grounded-token-due-diligence-agent
-- Demo video (≤3 min): <paste video link>
+- Demo video (≤3 min, 2:32): <paste public video link after upload — file ready: long-tail-demo.mp4>
 - Run it: `cp .env.example .env` (add a CoinGecko key; `COINGECKO_PLAN=analyst` for
   Analyst endpoints), then `python3 src/agent.py <mint-or-ticker>`. Python 3.10+,
   standard library only. Without a key it still runs and reports key-gated data
@@ -61,14 +61,19 @@ The CoinGecko hackathon Analyst-key registration listed GitHub lehuuphuoc86
 this submission repository is hosted under phuoclh123. Registration, repository and
 Superteam submission are one and the same entrant.
 
-## X build-in-public post (draft, Le approves before posting)
+## X build-in-public post (exact text, Le approved posting 11 Dec 2026)
 
-Building for the Long Tail Hackathon (@coingecko_api × @superteam): a Solana token
-due-diligence agent where every number in the memo links back to its CoinGecko
-endpoint + timestamp — and missing data is reported as "Data gaps", never invented.
-
+Building for Long Tail (@coingecko_api × @superteam): my Solana agent flagged a new pool with $1,310 liquidity — CAUTION 45/100 — before any swap. Every number sourced, gaps admitted.
 Repo: https://github.com/phuoclh123/grounded-token-due-diligence-agent
-— Le Phuoc (@phuoclh133, Superteam @coffee-inappropriate-79)
+— Le Phuoc
+
+Attach: long-tail-demo.mp4 (2:32). Account: @phuoclh133.
+
+## Demo video upload pack
+
+- File: long-tail-demo.mp4 (2:32, 1920×1080, English narration + on-screen identity)
+- Title: Grounded Token Due-Diligence Agent — Long Tail Hackathon demo (CoinGecko × Superteam)
+- Description: Le Phuoc (Superteam @coffee-inappropriate-79, X @phuoclh133) demos a Solana token due-diligence agent built on CoinGecko onchain + Analyst data, cross-checked with Solana RPC. A new pool with $1,310 liquidity gets CAUTION 45/100; JUP gets GO 100/100, coverage 6/6. Every number carries its endpoint + timestamp; missing data is listed under Data gaps, never invented. Repo: https://github.com/phuoclh123/grounded-token-due-diligence-agent — Data: CoinGecko API + Solana public RPC. Research tooling, not financial advice; no trades executed.
 
 ## Demo video opening line (first 10 seconds, on screen + voice)
 
