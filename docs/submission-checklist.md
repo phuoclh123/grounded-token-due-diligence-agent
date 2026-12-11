@@ -22,3 +22,12 @@
 1:10-1:50 Chạy token rủi ro (thanh khoản mỏng / mint authority còn) → NO-GO kèm lý do.
 1:50-2:30 Chỉ phần Data gaps: agent thừa nhận thiếu dữ liệu thay vì bịa.
 2:30-3:00 Tổng kết: CoinGecko onchain + Solana RPC cross-check, link repo.
+
+## Upgrade 11 Dec (post-submission, before 15 Dec deadline)
+- [x] Megafilter scan `--scan` (Analyst) — live tested, examples/megafilter-scan.md
+- [x] Compare mode `--compare` 2-4 tokens — live tested, examples/compare-jup-bonk.md
+- [x] Jupiter $100 pre-trade quote in every memo — live tested JUP/BONK/AU79
+- [x] Churn warnings (volume/FDV vs thin liquidity) — AU79 CAUTION 60 example
+- [x] Demo page docs/index.html pushed (commit 3177180)
+- [ ] Enable GitHub Pages: repo Settings → Pages → Deploy from branch → main → /docs
+- [ ] Edit Submission on Superteam: add demo link + new features (browser, Le approved)
