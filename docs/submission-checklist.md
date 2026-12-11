@@ -4,8 +4,8 @@
 - [x] Test lại 3 token với Analyst key — ĐÃ XONG 11/12/2026 ~09:40 VN: wSOL GO 95/100 coverage 5/6 (supply RPC trả 0, ghi Data gaps), JUP GO 100/100 coverage 6/6, BONK GO 100/100 coverage 6/6; ticker JUP GO 100/100 coverage 6/6. Memo live đã lưu examples/memo-{wsol,jup,bonk}.md. Đã sửa endpoint top_holders (trước đây /holders 404), parse GT Score/holder distribution, retry lỗi mạng RPC.
 - [x] Tạo GitHub repo public, push code — https://github.com/phuoclh123/grounded-token-due-diligence-agent (Le chốt 11/12/2026 push bằng phuoclh123; README có dòng cross-link danh tính lehuuphuoc86; .env bị .gitignore chặn, quét không thấy key thật, .env.example trống; push 8 file 11/12/2026).
 - [x] Chụp 3 screenshots và chèn vào README mục Screenshots — ĐÃ XONG 11/12/2026: docs/screenshots/01-memo-go-jup.png (GO 100/100, 6/6), 02-memo-caution-data-gaps.png (CAUTION 60/100, 3/6, chạy không key thật), 03-terminal-run.png; số liệu thật từ memo live, không có API key trong ảnh.
-- [x] Video demo 2:32 đã dựng xong 11/12/2026 (long-tail-demo.mp4, thuyết minh tiếng Anh, token rủi ro CAUTION 45/100 thanh khoản $1.310 thật, JUP GO 100/100 6/6, Data gaps, --watch, identity mở đầu) — còn upload public qua Chrome của Le (YouTube/X) rồi dán link vào submission-draft.md
-- [ ] Post build-in-public trên X @phuoclh133 tag @coingecko_api + @superteam — nguyên văn + video đính kèm đã sẵn trong submission-draft.md, Le duyệt đăng 11/12/2026, chờ đăng qua Chrome extension
+- [x] Video demo 2:32 đã dựng và đăng công khai 11/12/2026 kèm post X: https://x.com/phuoclh133/status/2131237326630379559 (thuyết minh tiếng Anh, token rủi ro CAUTION 45/100 thanh khoản $1.310 thật, JUP GO 100/100 6/6, Data gaps, --watch, identity mở đầu); link đã thay vào submission-draft.md
+- [x] Post build-in-public trên X @phuoclh133 tag @coingecko_api + @superteam đã đăng 11/12/2026 kèm video demo: https://x.com/phuoclh133/status/2131237326630379559
 - [ ] Le nộp trên Superteam Earn bằng tài khoản người: link repo, video, screenshots
 - [ ] Kiểm tra màn hình nộp không đòi submission credit (hackathon track miễn credit)
 
