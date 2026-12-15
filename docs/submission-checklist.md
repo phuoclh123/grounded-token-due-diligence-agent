@@ -6,8 +6,8 @@
 - [x] Chụp 3 screenshots và chèn vào README mục Screenshots — ĐÃ XONG 11/12/2026: docs/screenshots/01-memo-go-jup.png (GO 100/100, 6/6), 02-memo-caution-data-gaps.png (CAUTION 60/100, 3/6, chạy không key thật), 03-terminal-run.png; số liệu thật từ memo live, không có API key trong ảnh.
 - [x] Video demo 2:32 đã dựng và đăng công khai 11/12/2026 kèm post X: https://x.com/phuoclh133/status/2131237326630379559 (thuyết minh tiếng Anh, token rủi ro CAUTION 45/100 thanh khoản $1.310 thật, JUP GO 100/100 6/6, Data gaps, --watch, identity mở đầu); link đã thay vào submission-draft.md
 - [x] Post build-in-public trên X @phuoclh133 tag @coingecko_api + @superteam đã đăng 11/12/2026 kèm video demo: https://x.com/phuoclh133/status/2131237326630379559
-- [ ] Le nộp trên Superteam Earn bằng tài khoản người: link repo, video, screenshots
-- [ ] Kiểm tra màn hình nộp không đòi submission credit (hackathon track miễn credit)
+- [x] Le nộp trên Superteam Earn bằng tài khoản người: link repo, video, screenshots — ĐÃ XONG 11/12/2026 11:04 VN, "Submission Received" (426 bài lúc nộp)
+- [x] Kiểm tra màn hình nộp không đòi submission credit (hackathon track miễn credit) — ĐÃ XONG 11/12/2026: form xác nhận hackathon track miễn credit, không tốn phí
 
 ## Đồng bộ danh tính (11/12/2026)
 - [x] Identity block duy nhất ở README mục "Author / submission identity" + docs/submission-draft.md: Le Phuoc; Superteam @coffee-inappropriate-79; X @phuoclh133; repo phuoclh123/grounded-token-due-diligence-agent; ghi rõ phuoclh123 + lehuuphuoc86 cùng một người, form CoinGecko khai lehuuphuoc86, repo host phuoclh123.
@@ -29,5 +29,5 @@
 - [x] Jupiter $100 pre-trade quote in every memo — live tested JUP/BONK/AU79
 - [x] Churn warnings (volume/FDV vs thin liquidity) — AU79 CAUTION 60 example
 - [x] Demo page docs/index.html pushed (commit 3177180)
-- [ ] Enable GitHub Pages: repo Settings → Pages → Deploy from branch → main → /docs
-- [ ] Edit Submission on Superteam: add demo link + new features (browser, Le approved)
+- [x] Enable GitHub Pages: repo Settings → Pages → Deploy from branch → main → /docs — ĐÃ XONG 11/12/2026 11:15 VN, demo live: https://phuoclh123.github.io/grounded-token-due-diligence-agent/
+- [x] Edit Submission on Superteam: add demo link + new features (browser, Le approved) — ĐÃ XONG 11/12/2026, "Submission updated successfully", không tốn credit
